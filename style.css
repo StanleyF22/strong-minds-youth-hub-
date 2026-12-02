@@ -695,5 +695,117 @@ height:140px;
 font-size:3rem;
 
 }
+/* ===========================
+   WELLBEING SHIELD
+=========================== */
+
+.safety-plan{
+
+padding:70px 20px;
+
+}
+
+.safety-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(280px,1fr));
+
+gap:20px;
+
+margin-top:30px;
+
+}
+
+.shield-card{
+
+background:white;
+
+padding:25px;
+
+border-radius:20px;
+
+box-shadow:
+0 5px 20px rgba(0,0,0,.08);
+
+}
+
+.shield-card select{
+
+width:100%;
+
+padding:12px;
+
+border-radius:12px;
+
+border:2px solid #ddd;
+
+font-size:1rem;
+
+}
+
+#safetyShield{
+
+width:250px;
+
+height:250px;
+
+margin:40px auto;
+
+border-radius:50%;
+
+background:
+radial-gradient(
+circle,
+#4dd0e1,
+#008b8b
+);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+font-size:5rem;
+
+color:white;
+
+box-shadow:
+0 0 40px rgba(0,151,167,.3);
+
+transition:.4s;
+
+}
+
+#safetyMessage{
+
+background:white;
+
+max-width:800px;
+
+margin:auto;
+
+padding:25px;
+
+border-radius:20px;
+
+text-align:center;
+
+font-size:1.1rem;
+
+box-shadow:
+0 5px 20px rgba(0,0,0,.08);
+
+}
+
+.centre-btn{
+
+text-align:center;
+
+margin-top:20px;
+
+}
 
 }
