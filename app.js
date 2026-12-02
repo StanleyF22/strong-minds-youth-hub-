@@ -2,6 +2,75 @@
 // STRONG CONNECTIONS APP
 // =========================
 
+function buildSafetyPlan(){
+
+const stressor =
+document.getElementById(
+"stressor"
+).value;
+
+const coping =
+document.getElementById(
+"coping"
+).value;
+
+const shield =
+document.getElementById(
+"safetyShield"
+);
+
+const message =
+document.getElementById(
+"safetyMessage"
+);
+
+if(
+stressor === "" ||
+coping === ""
+){
+
+message.innerHTML =
+"Choose a stressor and a strength.";
+
+return;
+
+}
+
+shield.style.transform =
+"scale(1.08)";
+
+setTimeout(() => {
+
+shield.style.transform =
+"scale(1)";
+
+},500);
+
+message.innerHTML =
+`
+<h3>🛡️ My Wellbeing Plan</h3>
+
+<p>
+Current Challenge:
+<strong>${stressor}</strong>
+</p>
+
+<br>
+
+<p>
+Strength I Can Use:
+<strong>${coping}</strong>
+</p>
+
+<br>
+
+<p>
+Remember:
+culture, community, family, Country and connection can all support wellbeing.
+</p>
+
+`;
+}
 let score =
 parseInt(localStorage.getItem("score")) || 0;
 
