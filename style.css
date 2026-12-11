@@ -8,21 +8,20 @@
    ========================================================================== */
 
 :root {
-  /* Calm, low-sensory palette */
   --bg-page: #F6F5F0;         /* Warm cream background reduces eye strain */
   --bg-card: #FFFFFF;         /* Clean card surface */
   --bg-focus: #EAE8E1;        /* Slightly dimmed background for Focus Mode */
   --text-main: #22252A;       /* Soft charcoal (easier to read than pure black) */
   --text-muted: #4A5058;      /* High-contrast secondary text */
   
-  /* Calm, distinct accent colors */
   --accent-primary: #2B6CB0;  /* Steady, calming blue */
   --accent-hover: #2C5282;
   --accent-soft: #EBF4FF;
+  --success-bg: #E6F4EA;
+  --success-border: #2E7D32;
   --border-subtle: #D5D2C8;
   --focus-ring: #D97706;      /* Clear amber focus outline for keyboard/tab users */
 
-  /* Generous spacing & sizing */
   --radius-lg: 16px;
   --radius-md: 12px;
   --space-sm: 12px;
@@ -30,14 +29,12 @@
   --space-lg: 32px;
 }
 
-/* Reset & predictable box sizing */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* Disable all animations if user prefers reduced motion (crucial for ASD/vestibular) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -51,18 +48,16 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-main);
-  font-size: 19px;              /* Larger base font for low-literacy & easy reading */
-  line-height: 1.6;             /* Extra line spacing prevents crowding */
-  letter-spacing: 0.015em;      /* Slight letter spacing helps letter recognition */
+  font-size: 19px;
+  line-height: 1.6;
+  letter-spacing: 0.015em;
   padding-bottom: 48px;
 }
 
-/* Focus Mode dims distractions */
 body.focus-mode {
   background-color: var(--bg-focus);
 }
 
-/* Clear, unmistakable focus outlines for keyboard/switch navigation */
 :focus-visible {
   outline: 4px solid var(--focus-ring);
   outline-offset: 3px;
@@ -91,7 +86,7 @@ body.focus-mode {
   font-weight: 700;
 }
 
-/* Main Container: Narrow measure (max 680px) prevents eye-tracking fatigue */
+/* Main Container */
 .container {
   max-width: 680px;
   margin: 0 auto;
@@ -101,12 +96,20 @@ body.focus-mode {
   gap: var(--space-lg);
 }
 
-/* Cards: Clear boundaries help segment information */
+/* Cards */
 .card {
   background-color: var(--bg-card);
   border: 2px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: var(--space-lg);
+}
+
+.card-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+  gap: 12px;
 }
 
 .step-badge {
@@ -120,18 +123,33 @@ body.focus-mode {
   margin-bottom: var(--space-sm);
 }
 
+.card-header-row .step-badge {
+  margin-bottom: 0;
+}
+
+.mode-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
 h2 {
   font-size: 1.5rem;
   margin-bottom: 8px;
 }
 
+.mode-banner h2 {
+  margin-bottom: 0;
+}
+
 .helper-text {
   color: var(--text-muted);
   margin-bottom: var(--space-md);
-  max-width: 45ch; /* Short line length for easy reading */
+  max-width: 45ch;
 }
 
-/* Big Choice Grid: Large touch targets, icon + 1-word label */
+/* Big Choice Grid */
 .button-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
@@ -159,11 +177,6 @@ h2 {
   background-color: var(--accent-soft);
 }
 
-.big-choice.selected {
-  border-color: var(--accent-primary);
-  background-color: var(--accent-soft);
-}
-
 .big-icon {
   font-size: 2.5rem;
   line-height: 1;
@@ -180,7 +193,7 @@ h2 {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 48px; /* Minimum accessible touch target */
+  min-height: 48px;
   padding: 10px 20px;
   border-radius: var(--radius-md);
   font-family: inherit;
@@ -211,17 +224,71 @@ h2 {
   color: var(--accent-primary);
 }
 
-/* Status Card */
-.status-card {
+/* Feedback Pill */
+.feedback-pill {
+  margin-top: var(--space-md);
+  padding: 14px 18px;
+  background-color: var(--bg-page);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  font-weight: 700;
   text-align: center;
-  border-color: var(--accent-primary);
 }
 
-.status-card .helper-text {
-  margin-left: auto;
-  margin-right: auto;
+.feedback-pill.success {
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+}
+
+/* Look Mode Stage */
+.picture-stage {
+  background-color: var(--bg-page);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 36px 20px;
+  text-align: center;
+  margin-bottom: var(--space-md);
+}
+
+.stage-emoji {
+  font-size: 5rem;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.stage-label {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.stage-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.stage-controls .btn {
+  flex: 1;
+}
+
+/* Play Mode Target */
+.target-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  background-color: var(--accent-soft);
+  border: 2px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-md);
+  font-size: 1.25rem;
+}
+
+.target-emoji {
+  font-size: 2rem;
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }

@@ -14,46 +14,109 @@
       <span class="icon" aria-hidden="true">🏠</span>
       <h1>My App</h1>
     </div>
-    <button id="focusToggle" class="btn btn-secondary" aria-pressed="false">
+    <button id="focusToggle" class="btn btn-secondary" type="button" aria-pressed="false">
       <span class="icon" aria-hidden="true">👁️</span> Focus Mode
     </button>
   </header>
 
-  <!-- Main Content: One task at a time, large touch targets, clear icons -->
+  <!-- Main Content -->
   <main class="container">
     
-    <!-- Step 1 Card -->
-    <section class="card" aria-labelledby="step1-title">
-      <div class="step-badge">Step 1</div>
+    <!-- Screen 1: Pick One Thing -->
+    <section id="step1Screen" class="card" aria-labelledby="step1-title">
+      <div class="step-badge">Step 1 of 2</div>
       <h2 id="step1-title">Pick One Thing</h2>
-      <p class="helper-text">Tap a big button below to start.</p>
+      <p class="helper-text">Tap a big button below.</p>
 
       <div class="button-grid">
-        <button class="big-choice" data-choice="listen">
+        <button class="big-choice" type="button" data-choice="listen">
           <span class="big-icon" aria-hidden="true">🔊</span>
           <span class="choice-label">Listen</span>
         </button>
 
-        <button class="big-choice" data-choice="look">
+        <button class="big-choice" type="button" data-choice="look">
           <span class="big-icon" aria-hidden="true">🖼️</span>
           <span class="choice-label">Look</span>
         </button>
 
-        <button class="big-choice" data-choice="play">
+        <button class="big-choice" type="button" data-choice="play">
           <span class="big-icon" aria-hidden="true">🎮</span>
           <span class="choice-label">Play</span>
         </button>
       </div>
     </section>
 
-    <!-- Feedback Box: Calm, clear status -->
-    <section id="statusBox" class="card status-card hidden" role="status" aria-live="polite">
-      <span id="statusIcon" class="big-icon" aria-hidden="true">✅</span>
-      <h2 id="statusTitle">Ready!</h2>
-      <p id="statusMessage" class="helper-text">You picked an option.</p>
-      <button id="resetBtn" class="btn btn-primary">
-        <span class="icon" aria-hidden="true">🔄</span> Start Again
-      </button>
+    <!-- Screen 2: Active Mode (Replaces Step 1 cleanly so it never feels stuck) -->
+    <section id="activityScreen" class="card hidden" aria-live="polite">
+      <div class="card-header-row">
+        <div class="step-badge">Step 2 of 2</div>
+        <button id="backBtn" class="btn btn-secondary" type="button">
+          <span class="icon" aria-hidden="true">⬅️</span> Go Back
+        </button>
+      </div>
+
+      <div class="mode-banner">
+        <span id="modeIcon" class="big-icon" aria-hidden="true">🔊</span>
+        <h2 id="modeTitle">Listen</h2>
+      </div>
+      <p id="modeHelper" class="helper-text">Tap a button below.</p>
+
+      <!-- Listen View -->
+      <div id="view-listen" class="mode-view hidden">
+        <div class="button-grid">
+          <button class="big-choice action-btn" type="button" data-sound="Hello! Welcome.">
+            <span class="big-icon" aria-hidden="true">👋</span>
+            <span class="choice-label">Say Hello</span>
+          </button>
+          <button class="big-choice action-btn" type="button" data-sound="Take a deep breath. You are doing great.">
+            <span class="big-icon" aria-hidden="true">🌿</span>
+            <span class="choice-label">Calm Voice</span>
+          </button>
+          <button class="big-choice action-btn" type="button" data-sound="Good job! All done.">
+            <span class="big-icon" aria-hidden="true">⭐</span>
+            <span class="choice-label">Good Job</span>
+          </button>
+        </div>
+        <p id="listenFeedback" class="feedback-pill" aria-live="polite">Tap a button to hear it.</p>
+      </div>
+
+      <!-- Look View -->
+      <div id="view-look" class="mode-view hidden">
+        <div class="picture-stage">
+          <div id="pictureEmoji" class="stage-emoji" aria-hidden="true">🌊</div>
+          <p id="pictureLabel" class="stage-label">Calm Ocean</p>
+        </div>
+        <div class="stage-controls">
+          <button id="prevPicBtn" class="btn btn-secondary" type="button">⬅️ Last</button>
+          <button id="nextPicBtn" class="btn btn-primary" type="button">Next ➡️</button>
+        </div>
+      </div>
+
+      <!-- Play View -->
+      <div id="view-play" class="mode-view hidden">
+        <p class="helper-text">Tap the matching shape:</p>
+        <div class="target-box">
+          <span>Find:</span>
+          <span id="targetShape" class="target-emoji" aria-hidden="true">🟦</span>
+          <strong id="targetName">Blue Square</strong>
+        </div>
+        <div class="button-grid">
+          <button class="big-choice shape-btn" type="button" data-shape="🟥">
+            <span class="big-icon" aria-hidden="true">🟥</span>
+            <span class="choice-label">Red</span>
+          </button>
+          <button class="big-choice shape-btn" type="button" data-shape="🟦">
+            <span class="big-icon" aria-hidden="true">🟦</span>
+            <span class="choice-label">Blue</span>
+          </button>
+          <button class="big-choice shape-btn" type="button" data-shape="🟨">
+            <span class="big-icon" aria-hidden="true">🟨</span>
+            <span class="choice-label">Yellow</span>
+          </button>
+        </div>
+        <p id="gameFeedback" class="feedback-pill" aria-live="polite">Pick one above.</p>
+      </div>
+
     </section>
 
   </main>

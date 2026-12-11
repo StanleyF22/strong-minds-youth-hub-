@@ -15,17 +15,15 @@ A clean, calm website starter built for **everyone**.
 
 | File | What It Does |
 | :--- | :--- |
-| `index.html` | The main web page with big, easy buttons. |
+| `index.html` | Step 1 picker + 3 working screens (**Listen**, **Look**, **Play**). |
 | `style.css` | Calm colors, large text, and clear spacing. |
-| `app.js` | Simple button clicks with no surprises. |
+| `app.js` | Switches screens, reads text aloud, flips pictures, and runs a simple match game. |
 | `LICENSE` | Free to use and share (MIT License). |
 
 ---
 
 ## 🚀 How to Put This on GitHub
 
-1. **Make a new repository** on GitHub.
-2. **Upload** all files from this folder (`index.html`, `style.css`, `app.js`, `README.md`, `LICENSE`).
-3. Go to **Settings** → **Pages**.
-4. Under **Branch**, pick `main` and click **Save**.
-5. Your live site link will appear at the top of the page!
+1. **Open your repository** on GitHub.
+2. **Replace** `index.html`, `style.css`, and `app.js` with the updated files here.
+3. Wait 1–2 minutes and refresh your GitHub Pages site.
