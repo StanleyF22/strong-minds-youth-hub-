@@ -1,0 +1,227 @@
+/* ==========================================================================
+   ASD, ADHD & Low-Literacy Friendly Design System
+   - Low visual clutter & muted, non-harsh colors (warm off-white, soft slate)
+   - High contrast text without stark #000 on #FFF glare
+   - Clear visual hierarchy, generous spacing, and predictable layouts
+   - Zero flashing/auto-playing animations (respects prefers-reduced-motion)
+   - Large, clear fonts and icon-paired labels for easy scanning
+   ========================================================================== */
+
+:root {
+  /* Calm, low-sensory palette */
+  --bg-page: #F6F5F0;         /* Warm cream background reduces eye strain */
+  --bg-card: #FFFFFF;         /* Clean card surface */
+  --bg-focus: #EAE8E1;        /* Slightly dimmed background for Focus Mode */
+  --text-main: #22252A;       /* Soft charcoal (easier to read than pure black) */
+  --text-muted: #4A5058;      /* High-contrast secondary text */
+  
+  /* Calm, distinct accent colors */
+  --accent-primary: #2B6CB0;  /* Steady, calming blue */
+  --accent-hover: #2C5282;
+  --accent-soft: #EBF4FF;
+  --border-subtle: #D5D2C8;
+  --focus-ring: #D97706;      /* Clear amber focus outline for keyboard/tab users */
+
+  /* Generous spacing & sizing */
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --space-sm: 12px;
+  --space-md: 20px;
+  --space-lg: 32px;
+}
+
+/* Reset & predictable box sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Disable all animations if user prefers reduced motion (crucial for ASD/vestibular) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-size: 19px;              /* Larger base font for low-literacy & easy reading */
+  line-height: 1.6;             /* Extra line spacing prevents crowding */
+  letter-spacing: 0.015em;      /* Slight letter spacing helps letter recognition */
+  padding-bottom: 48px;
+}
+
+/* Focus Mode dims distractions */
+body.focus-mode {
+  background-color: var(--bg-focus);
+}
+
+/* Clear, unmistakable focus outlines for keyboard/switch navigation */
+:focus-visible {
+  outline: 4px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+/* Top Navigation Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md);
+  background-color: var(--bg-card);
+  border-bottom: 2px solid var(--border-subtle);
+  max-width: 720px;
+  margin: 0 auto var(--space-lg) auto;
+}
+
+.logo-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-box h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* Main Container: Narrow measure (max 680px) prevents eye-tracking fatigue */
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Cards: Clear boundaries help segment information */
+.card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+}
+
+.step-badge {
+  display: inline-block;
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: var(--space-sm);
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.helper-text {
+  color: var(--text-muted);
+  margin-bottom: var(--space-md);
+  max-width: 45ch; /* Short line length for easy reading */
+}
+
+/* Big Choice Grid: Large touch targets, icon + 1-word label */
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-md);
+}
+
+.big-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 130px;
+  padding: var(--space-md);
+  background-color: var(--bg-page);
+  border: 3px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--text-main);
+  font-family: inherit;
+}
+
+.big-choice:hover {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-soft);
+}
+
+.big-choice.selected {
+  border-color: var(--accent-primary);
+  background-color: var(--accent-soft);
+}
+
+.big-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.choice-label {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* Standard Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px; /* Minimum accessible touch target */
+  padding: 10px 20px;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  border-color: var(--border-subtle);
+}
+
+.btn-secondary[aria-pressed="true"] {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Status Card */
+.status-card {
+  text-align: center;
+  border-color: var(--accent-primary);
+}
+
+.status-card .helper-text {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hidden {
+  display: none;
+}

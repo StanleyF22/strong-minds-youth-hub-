@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Bar: Clear, predictable navigation -->
+  <header class="top-bar">
+    <div class="logo-box">
+      <span class="icon" aria-hidden="true">🏠</span>
+      <h1>My App</h1>
+    </div>
+    <button id="focusToggle" class="btn btn-secondary" aria-pressed="false">
+      <span class="icon" aria-hidden="true">👁️</span> Focus Mode
+    </button>
+  </header>
+
+  <!-- Main Content: One task at a time, large touch targets, clear icons -->
+  <main class="container">
+    
+    <!-- Step 1 Card -->
+    <section class="card" aria-labelledby="step1-title">
+      <div class="step-badge">Step 1</div>
+      <h2 id="step1-title">Pick One Thing</h2>
+      <p class="helper-text">Tap a big button below to start.</p>
+
+      <div class="button-grid">
+        <button class="big-choice" data-choice="listen">
+          <span class="big-icon" aria-hidden="true">🔊</span>
+          <span class="choice-label">Listen</span>
+        </button>
+
+        <button class="big-choice" data-choice="look">
+          <span class="big-icon" aria-hidden="true">🖼️</span>
+          <span class="choice-label">Look</span>
+        </button>
+
+        <button class="big-choice" data-choice="play">
+          <span class="big-icon" aria-hidden="true">🎮</span>
+          <span class="choice-label">Play</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Feedback Box: Calm, clear status -->
+    <section id="statusBox" class="card status-card hidden" role="status" aria-live="polite">
+      <span id="statusIcon" class="big-icon" aria-hidden="true">✅</span>
+      <h2 id="statusTitle">Ready!</h2>
+      <p id="statusMessage" class="helper-text">You picked an option.</p>
+      <button id="resetBtn" class="btn btn-primary">
+        <span class="icon" aria-hidden="true">🔄</span> Start Again
+      </button>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
